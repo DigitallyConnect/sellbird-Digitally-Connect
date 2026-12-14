@@ -158,12 +158,50 @@ roughly 2,600 businesses at $0.372 per 1,000. There is also a free sandbox
 (`DATAFORSEO_SANDBOX=1`) that returns dummy data in the same shape, for testing
 the pipeline without spending.
 
+### Setting DataForSEO up on your machine
+
+1. Register at https://app.dataforseo.com/register — no card, $1 credit.
+2. Open https://app.dataforseo.com/api-access and copy the **API password**.
+   It is auto-generated and shown on that page. It is **not** your account
+   password; using the account password is the usual mistake.
+3. Put both in `.env` in your Sellbird folder:
+
+```bash
+DATAFORSEO_LOGIN=your-account-email
+DATAFORSEO_PASSWORD=the-api-password-from-that-page
+```
+
+4. Check it is picked up. It should read `(ready)`, not `(needs setup)`:
+
+```bash
+sellbird discover --providers
+```
+
+5. Try it free first. The sandbox returns the same response shape with dummy
+   data and is never charged — add `DATAFORSEO_SANDBOX=1` to `.env`, run
+   discovery, confirm the pipeline works end to end, then remove that line.
+
+6. See the projected spend before anything is called:
+
+```bash
+sellbird discover --provider dataforseo_listings --estimate
+```
+
+7. Then run it, capped:
+
 ```bash
 sellbird discover --provider dataforseo_listings --max-spend 1.00
 ```
 
-Always run `sellbird discover --estimate` first. It prints projected spend and
-exits without calling anything.
+`--max-spend 1.00` keeps it inside the free signup credit. $1 buys roughly
+2,600 businesses. Note DataForSEO needs a $50 minimum deposit to go past the
+signup credit, so treat the first $1 as your test of whether the data is worth
+it.
+
+**The single best query for your offer.** DataForSEO can filter for businesses
+with **no website at all**. A salon in Karachi with a Google listing, real
+reviews and no website is the strongest possible prospect for a free logo and
+a landing page. Ask for that filter before anything broader.
 
 ## Accounts to open
 
