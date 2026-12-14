@@ -82,12 +82,12 @@ git clone -b claude/eager-turing-6mzonf https://github.com/DigitallyConnect/sell
 ```
 
 ```bash
-cd sellbird && python3 -m venv .venv && source .venv/bin/activate && pip install -e .
+cd sellbird && bash digitally-connect/bootstrap.sh
 ```
 
-```bash
-cp digitally-connect/sellbird-config.yaml sellbird.local.yaml && cp digitally-connect/email_rules.md skills/ && cp digitally-connect/product_knowledge.md skills/ && cp .env.example .env
-```
+That makes the virtualenv, installs Sellbird, puts this config in place,
+confirms the free signals, and tells you exactly what is still missing. It is
+safe to re-run: it never overwrites a file you have edited, including `.env`.
 
 Fill in the two `NEEDED` blanks in `sellbird.local.yaml` (see below), put your
 keys in `.env`, then:
