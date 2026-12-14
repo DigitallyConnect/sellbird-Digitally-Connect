@@ -45,6 +45,18 @@ product:
 
 icp:
   # Pakistan and UAE first, as chosen.
+  #
+  # SOURCE COVERAGE — checked against sellbird/collectors on 2026-12-14.
+  # The free OpenStreetMap source can ONLY search these trades:
+  #   restaurant, cafe, coffee, dentist, clinic, pharmacy, supermarket,
+  #   bakery, clothing store, contractor, plumber, electrician, roofer,
+  #   hvac, landscaper, lawyer, attorney, accountant, wholesaler.
+  # It has NO category for beauty salon, gym, fitness studio, real estate
+  # agency or boutique. Those four need DataForSEO Business Listings
+  # ($1 free credit, then $0.372 per 1,000 businesses) or a SERP provider.
+  # Of the list below, only Restaurant and Dental Clinic work on the free
+  # source. Keep the rest: they are the right targets, they just cost money
+  # to find.
   industries:
     - "Restaurant"
     - "Beauty Salon"
@@ -73,13 +85,16 @@ icp:
     "Dubai, UAE": "25.2048,55.2708,30"
     "Abu Dhabi, UAE": "24.4539,54.3773,30"
   # Extra search phrases per industry; each runs in every city.
+  # Variants are matched against each provider's own category list, so a
+  # phrase the provider doesn't know is skipped with a warning, not an error.
+  # Only the terms marked (osm) work on the free source.
   keyword_variants:
-    "Restaurant": ["cafe", "pizzeria", "takeaway"]
-    "Dental Clinic": ["dentist", "dental practice"]
-    "Gym and Fitness Studio": ["gym", "fitness studio", "personal trainer"]
-    "Beauty Salon": ["hair salon", "nail salon", "spa"]
-    "Real Estate Agency": ["estate agent", "realtor"]
-    "Clothing Boutique": ["boutique", "clothing store", "fashion store"]
+    "Restaurant": ["restaurant", "cafe", "coffee"]          # all (osm)
+    "Dental Clinic": ["dentist", "clinic"]                  # both (osm)
+    "Gym and Fitness Studio": ["gym", "fitness studio"]      # DataForSEO only
+    "Beauty Salon": ["hair salon", "nail salon", "spa"]      # DataForSEO only
+    "Real Estate Agency": ["estate agent", "realtor"]        # DataForSEO only
+    "Clothing Boutique": ["clothing store", "boutique"]      # DataForSEO only
 
 channels:
   email:

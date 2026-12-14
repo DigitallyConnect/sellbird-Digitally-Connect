@@ -131,6 +131,40 @@ Two blanks in `sellbird.local.yaml`:
 Optional, whenever you like: `product.offer.primary` — your paid pricing, used
 only once someone asks what things cost.
 
+## Finding businesses: what actually works
+
+Tested on 2026-12-14. Two findings, worth knowing before you spend anything.
+
+**1. The free source does not cover most of your targets.** OpenStreetMap maps
+premises and has a fixed category list: restaurant, cafe, dentist, clinic,
+pharmacy, supermarket, bakery, clothing store, and trades (plumber,
+electrician, roofer, contractor, HVAC, landscaper, lawyer, accountant). It has
+**no category at all** for beauty salon, gym, fitness studio, real estate
+agency or boutique. Of the six industries in the config, only Restaurant and
+Dental Clinic can be found for free.
+
+**2. Overpass, the free source's API, was down when tested.** The main endpoint
+reset the connection; the kumi.systems mirror returned a server fault
+(`open64: No such file or directory /opt/osm/db/`), meaning its database was
+not mounted. Both are outside our control and may well have recovered since.
+Re-run `sellbird discover` to check.
+
+**What this means.** For salons, gyms, boutiques and real estate agencies in
+Karachi, Lahore and Dubai, use **DataForSEO Business Listings**. It gives phone,
+domain, rating, whether the listing is claimed, and can filter for businesses
+with **no website at all** — which for a logo-and-branding offer is the single
+best target there is. Sign-up gives $1 of credit with no deposit, and $1 buys
+roughly 2,600 businesses at $0.372 per 1,000. There is also a free sandbox
+(`DATAFORSEO_SANDBOX=1`) that returns dummy data in the same shape, for testing
+the pipeline without spending.
+
+```bash
+sellbird discover --provider dataforseo_listings --max-spend 1.00
+```
+
+Always run `sellbird discover --estimate` first. It prints projected spend and
+exits without calling anything.
+
 ## Accounts to open
 
 | For | Service | Free tier | Required? |
