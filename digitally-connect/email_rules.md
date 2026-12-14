@@ -28,13 +28,21 @@ and get a lot of agency spam. They can smell a template.
 
 **Email 1 — under 75 words.**
 1. One specific thing we found about their business (not their industry).
-   Examples: their Google listing has no website link; their site has no
-   booking button; their last blog post is from 2023; they are running Meta
-   ads but the landing page is their homepage; their logo is a stock mark.
+   Because the offer is a logo, prefer an observation about how their brand
+   looks: the logo is a stock or template mark; the logo is text in a plain
+   font; the logo is different on their site and their Instagram; they have no
+   logo on their Google listing at all; the logo goes blurry at small sizes.
+   If none of that is visible, use any other true observation (no website on
+   their listing, no booking button, ads running to a bare homepage) and still
+   offer the logo.
 2. One line on what that is probably costing them, in their terms (calls,
    bookings, walk-ins), stated as a possibility and not a fact.
-3. The offer: one free, specific, genuinely useful thing we can deliver this
-   week. Name it plainly.
+3. **The offer, which is always the same: a free logo concept for their
+   business, already made or ready to be.** Name it plainly and say it is
+   theirs to keep. Never call it a "sample", a "mockup" or a "proposal".
+   Good: "I made a logo concept for [business name]. Want to see it?"
+   Good: "Happy to send over a logo concept for [business name], yours either way."
+   Never offer a call, a discount, an audit or a deck instead.
 4. A question that is easy to answer yes or no to.
 
 No pitch. No service list. No pricing. Do not describe the agency.
@@ -50,7 +58,7 @@ here. If it changes, just reply to this." Nothing else.
 ## Subject lines
 
 Lowercase, 2 to 5 words, looks typed by a person, never a headline.
-Good: "your google listing", "quick thing about your site", "the booking button".
+Good: "your logo", "quick thing about your logo", "made you something".
 Bad: "Grow Your Business 3x With AI Marketing", "Partnership Opportunity".
 
 ## Sign-off
@@ -63,3 +71,18 @@ No title, no phone list, no social icons, no quote.
 Direct and practical. Confident without hype. Short sentences. Contractions.
 It should read like the owner of a small agency who looked at their business
 for two minutes and noticed one real thing, because that is what happened.
+
+## About the offer
+
+The offer never changes: a free logo concept. Digitally Connect makes logos
+with AI tooling in minutes, so giving one away costs almost nothing and shows
+the actual quality of the work instead of describing it. An owner whose logo
+came from a template site will nearly always look.
+
+Deliver it, then stop. Do not attach a price list to the logo. If they like it
+the conversation goes on by itself.
+
+Do not promise the logo is already finished unless it is. "I made a logo
+concept for you" when nothing has been made is a lie the first reply exposes.
+Prefer wording that is true either way: "Happy to put together a logo concept
+for [business]" or "I can send you a logo concept, yours to keep."

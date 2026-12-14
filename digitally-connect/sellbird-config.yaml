@@ -2,10 +2,12 @@
 # This file is gitignored and overrides sellbird.yaml. Private details live here.
 
 persona:
-  name: ""                       # NEEDED: the name that signs every email (a real person)
+  name: ""                       # NEEDED (last blocker): your real first + last name.
+                                 # Cold email signed "Digitally Connect" reads as spam.
   company: "Digitally Connect"
   role: "Founder"
-  email: ""                      # NEEDED: the sending mailbox (see note in setup summary)
+  email: "digitalsolutionsprovider1@gmail.com"   # your main Gmail, as chosen.
+                                 # Volume is capped low below to protect this account.
   linkedin: ""                   # optional
   tone: "direct, practical, no jargon, confident without hype"
 
@@ -30,23 +32,26 @@ product:
     "we do it in-house": "That's usually the cheapest way when it's working. Is anyone on the team actually getting time for it each week?"
     "send me some info": "Happy to. Quicker than a deck: I'll send the free thing I mentioned, built for your business. If it's useful we talk, if not you keep it."
   offer:
-    primary: ""                  # NEEDED: your main paid offer
-    entry: ""                    # NEEDED: see "the offer" in the setup summary — this decides reply rate
-    goal: "get_reply"
-    booking_method: "calendar_link"
-    booking_url: ""              # NEEDED if you want calls booked automatically
+    primary: ""                  # NEEDED: your main paid offer and price, e.g.
+                                 # "Logo and brand identity from $X, social media from $X/mo"
+    entry: >-
+      A free logo concept for your business, designed before you ask.
+      Yours to keep whether or not we work together.
+    goal: "get_reply"            # no calls yet — you deliver the logo and close by hand
+    booking_method: "ask_preference"
+    booking_url: ""              # not used while goal is get_reply
     meeting_duration: "15 minutes"
-    meeting_owner: ""            # NEEDED: who takes the call
+    meeting_owner: ""            # not used while goal is get_reply
 
 icp:
-  # NEEDED: confirm or change. "Worldwide" can't be searched — discovery works city by city.
+  # Pakistan and UAE first, as chosen.
   industries:
     - "Restaurant"
-    - "Dental Clinic"
-    - "Gym and Fitness Studio"
     - "Beauty Salon"
+    - "Gym and Fitness Studio"
+    - "Dental Clinic"
     - "Real Estate Agency"
-    - "Home Services Contractor"
+    - "Clothing Boutique"
   company_size: "1-50 employees"
   titles:
     - "Owner"
@@ -54,19 +59,19 @@ icp:
     - "Managing Director"
     - "Marketing Manager"
   geography:
-    - "United States"
+    - "Pakistan"
+    - "United Arab Emirates"
   hiring_signals:
     - "Marketing Manager"
     - "Social Media Manager"
   # Discovery searches city by city, not "worldwide". Coordinates are pinned here
   # so no geocoding lookup is needed. Format: "lat,lon,radius_km".
-  # NEEDED: replace these with the cities you actually want to sell into.
   geo_coordinates:
-    "New York, NY": "40.7128,-74.0060,25"
-    "Houston, TX": "29.7604,-95.3698,30"
-    "Phoenix, AZ": "33.4484,-112.0740,30"
-    "London, UK": "51.5074,-0.1278,25"
+    "Karachi, Pakistan": "24.8607,67.0011,30"
+    "Lahore, Pakistan": "31.5204,74.3587,25"
+    "Islamabad, Pakistan": "33.6844,73.0479,25"
     "Dubai, UAE": "25.2048,55.2708,30"
+    "Abu Dhabi, UAE": "24.4539,54.3773,30"
   # Extra search phrases per industry; each runs in every city.
   keyword_variants:
     "Restaurant": ["cafe", "pizzeria", "takeaway"]
@@ -74,13 +79,15 @@ icp:
     "Gym and Fitness Studio": ["gym", "fitness studio", "personal trainer"]
     "Beauty Salon": ["hair salon", "nail salon", "spa"]
     "Real Estate Agency": ["estate agent", "realtor"]
-    "Home Services Contractor": ["plumber", "electrician", "roofer"]
+    "Clothing Boutique": ["boutique", "clothing store", "fashion store"]
 
 channels:
   email:
     enabled: true
     provider: "gmail"
-    max_daily_sends: 20          # deliberately low to start; raise once warmed
+    max_daily_sends: 8           # LOW ON PURPOSE. This sends from your main Gmail,
+                                 # so volume is the thing that gets the account limited.
+                                 # Don't raise this until you move to a dedicated domain.
     require_approval: true       # nothing sends without your click
     send_to_risky: false
     max_bounce_rate: 0.05
@@ -110,17 +117,19 @@ usage:
   quiet_hours:
     start: "22:00"
     end: "07:00"
-    timezone: "Asia/Karachi"     # NEEDED: confirm your timezone
+    timezone: "Asia/Karachi"
 
 compliance:
   postal_address: ""             # NEEDED: required by US CAN-SPAM in every cold email
   opt_out_line: "Not interested? Just reply and I won't email you again."
   do_not_contact: []             # add competitors and current clients here
   precleared:
-    enabled: false               # turn on once sender_country is set
-    sender_country: ""           # NEEDED if enabling: GB US CA DE FR AU IE NL ES IT LV AE EG QA
+    # Left off: Precleared covers 14 countries and Pakistan is not one of them,
+    # so it can't rule on a PK-based sender. Revisit if you add UK/US/EU markets.
+    enabled: false
+    sender_country: ""
     address_source: "unknown"
-    prospect_country: ""
+    prospect_country: ""         # prospects span PK and AE, so left blank
 
 writer:
   email_rules: "skills/email_rules.md"

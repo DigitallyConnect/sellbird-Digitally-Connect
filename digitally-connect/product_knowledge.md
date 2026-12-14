@@ -36,10 +36,13 @@ Logos, identity and design systems.
 ## Who we are for
 
 Owner-run businesses that are good at what they do and invisible online.
-Typical: a restaurant with no website on its Google listing, a dental clinic
-with no booking button, a gym running Meta ads straight to its homepage, a
-salon whose last Instagram post was months ago, a contractor whose logo came
-from a template site.
+First markets are **Pakistan (Karachi, Lahore, Islamabad) and the UAE (Dubai,
+Abu Dhabi)**: restaurants, beauty salons, gyms, dental clinics, real estate
+agencies and clothing boutiques.
+
+Typical: a restaurant with no website on its Google listing, a salon whose
+logo is text in a default font, a gym running Meta ads straight to its
+homepage, a boutique whose Instagram logo and shopfront sign do not match.
 
 ## What we are not
 
@@ -56,13 +59,17 @@ prospect looks at it and judges.
 
 ## How we open a conversation
 
-We look at one real thing about the business and offer to fix a piece of it
-for free, delivered this week. Examples of the kind of thing that works:
-- a logo concept for their business, made before they ask
+**The standing offer is a free logo concept for their business.** We note one
+real thing about how their brand looks, then offer the logo. Nothing else.
+
+It works because we make logos with AI tooling in minutes, so it costs us
+almost nothing, and because it shows the quality of the work rather than
+describing it. Owners judge a logo in two seconds and nearly all of them look.
+
+Other free pieces we could offer later, as separate campaigns, not this one:
 - one ad creative built for their actual offer
 - three thumbnails for their existing YouTube videos
-- a one-page mockup of their homepage with a booking button on it
-- a short written note on what their Google listing is missing
+- a one-page mockup of their homepage with a booking button
 
 Never a discount. Never "a quick call to learn about your business". Never a
 deck. The free thing must be something they would be glad to have even if

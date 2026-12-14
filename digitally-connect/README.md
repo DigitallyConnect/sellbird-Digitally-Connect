@@ -1,68 +1,103 @@
-# Sellbird for Digitally Connect — setup state and what's left
-
-## What Sellbird is
+# Sellbird for Digitally Connect
 
 An open-source outreach platform. Every 15 minutes it finds businesses matching
 your target profile, reads their website and Google listing, finds the owner,
-verifies their email address, writes each one a personal cold email, and handles
-the replies. Nothing sends without your approval. It runs on your Claude plan,
-so the writing costs nothing extra.
+verifies their email, writes each one a personal cold email, and handles the
+replies. **Nothing sends without your approval.** The writing runs on your
+Claude plan, so it costs nothing extra.
 
-Repo: https://github.com/DigitallyConnect/sellbird-digitally-connect
+Repo: https://github.com/DigitallyConnect/sellbird-Digitally-Connect
+Branch: `claude/eager-turing-6mzonf`
 
-## Done (in the cloud session)
+---
 
-- Installed into a virtualenv; `sellbird` CLI works
-- Test suite run: **4,019 passed**, 2 failed (both only because `persona.email`
-  is still blank — they pass once it's filled in)
-- **26 free signals confirmed** — the free ones. These are what make this tool
-  fit an agency: `NO_WEBSITE`, `INCUMBENT_AGENCY` (do they already have an
-  agency), `RUNNING_META_ADS`, `RUNNING_GOOGLE_ADS`, `NO_ONLINE_BOOKING`,
-  `NO_SCHEMA_MARKUP`, `BLOG_STALE`, `SITE_PAGE_COUNT`, `REVIEW_COUNT`,
-  `UNCLAIMED_LISTING`, `TECH_STACK`, `LIKELY_OWNER` and more. The three that
-  cost credits (`SERP_RANK`, `MAPS_RANK`, `EMAIL_STATUS`) are left off.
-- `sellbird.local.yaml` written — Digitally Connect's services, ICP, send
-  limits, office-hours sending in the recipient's own timezone, approval gate on
-- `skills/product_knowledge.md` — what we sell, who we're for, what we can and
-  cannot claim
-- `skills/email_rules.md` — the writing rules: under 75 words, one real
-  observation, one free useful thing, no invented results, no fake
-  testimonials, no agency-spam vocabulary
-- City coordinates pinned so discovery needs no geocoding lookup
+## Configured for you
 
-## Why it can't run from the cloud session
+| Setting | Value |
+|---|---|
+| Sending from | `digitalsolutionsprovider1@gmail.com` (your main Gmail) |
+| Daily send cap | **8** — low on purpose, see the warning below |
+| Approval gate | On. Every email waits for your click |
+| Markets | Pakistan (Karachi, Lahore, Islamabad) + UAE (Dubai, Abu Dhabi) |
+| Targets | Restaurants, beauty salons, gyms, dental clinics, real estate agencies, clothing boutiques |
+| Decision makers | Owner, Founder, Managing Director, Marketing Manager |
+| The offer | **A free logo concept for their business**, theirs to keep |
+| Goal | Get a reply. No calls, no booking link — you deliver and close by hand |
+| Sending hours | 09:00–17:00 weekdays, in each recipient's own timezone |
+| Quiet hours | 22:00–07:00 Asia/Karachi |
+| Sequence | 3 emails, stopping on any reply, booking or opt-out |
+| Signals | 26 free ones confirmed. The 3 that cost credits are off |
 
-Sellbird is built to run on your own machine, and three things need it:
+**Verified:** installed, config loads, and the full test suite passes.
 
-1. **Network.** This container only reaches package registries and GitHub.
-   OpenStreetMap, Google, Gmail and the email verifiers are all refused.
-2. **Gmail sign-in.** `sellbird gmail auth` opens a browser on your machine.
-3. **The dashboard.** It serves on `127.0.0.1:5555` — your browser, your machine.
+### Why the offer is a logo
 
-The container is also wiped when the session ends, so prospects stored here
-would vanish.
+Every first email ends by giving away one free, specific thing. A logo concept
+costs you minutes with AI tooling, shows the actual quality of your work instead
+of describing it, and an owner whose logo came from a template site will nearly
+always look. The writing rules forbid offering a call, a discount, an audit or
+a deck instead.
 
-## Run it on your machine
+### The signals that make this fit an agency
+
+Sellbird collects free, checkable facts about each business, and the writer uses
+them: `INCUMBENT_AGENCY` (do they already have an agency), `RUNNING_META_ADS`,
+`RUNNING_GOOGLE_ADS`, `NO_WEBSITE`, `NO_ONLINE_BOOKING`, `NO_SCHEMA_MARKUP`,
+`BLOG_STALE`, `REVIEW_COUNT`, `UNCLAIMED_LISTING`, `TECH_STACK`, `LIKELY_OWNER`.
+So an email can truthfully say "your Google listing has no website on it"
+instead of inventing a reason to write.
+
+### What the writing rules forbid
+
+No invented results, percentages, case studies, client names or testimonials.
+No claim about a prospect that isn't visible on their own site, listing or ads.
+No "I hope this finds you well", no "circle back", no em dashes. Email 1 is
+under 75 words. Subject lines are lowercase and 2–5 words.
+
+---
+
+## ⚠️ About sending from your main Gmail
+
+You chose this to start, which is fine for a test, but know the tradeoff:
+
+- A plain `@gmail.com` address has no SPF/DKIM/DMARC of its own, so cold email
+  from it lands in spam far more often.
+- Volume is what gets accounts limited. **The cap is set to 8 a day. Don't raise
+  it on this mailbox.** If replies look good, buy a second domain
+  (`digitallyconnect.co` or similar), warm it two weeks, then move and raise it.
+- This is the account you run the business from. A restriction would cost you
+  more than the campaign is worth.
+
+---
+
+## Running it on your machine
+
+Sellbird can't run in the cloud session: the container only reaches package
+registries and GitHub (OpenStreetMap, Google and the email verifiers are all
+refused), Gmail sign-in needs a browser on your machine, the dashboard serves on
+`127.0.0.1:5555`, and the container is wiped when the session ends.
 
 ```bash
-git clone https://github.com/DigitallyConnect/sellbird-digitally-connect
+git clone -b claude/eager-turing-6mzonf https://github.com/DigitallyConnect/sellbird-Digitally-Connect sellbird
 ```
 
 ```bash
-cd sellbird-digitally-connect && python3 -m venv .venv && source .venv/bin/activate && pip install -e .
+cd sellbird && python3 -m venv .venv && source .venv/bin/activate && pip install -e .
 ```
-
-Then copy `digitally-connect/` from the repo over the real filenames:
 
 ```bash
 cp digitally-connect/sellbird-config.yaml sellbird.local.yaml && cp digitally-connect/email_rules.md skills/ && cp digitally-connect/product_knowledge.md skills/ && cp .env.example .env
 ```
 
-Fill in the blanks marked `NEEDED` in `sellbird.local.yaml`, add your keys to
-`.env`, then:
+Fill in the two `NEEDED` blanks in `sellbird.local.yaml` (see below), put your
+keys in `.env`, then:
 
 ```bash
 sellbird gmail auth
+```
+
+```bash
+sellbird signals --confirm free
 ```
 
 ```bash
@@ -73,35 +108,46 @@ sellbird discover --estimate
 sellbird dashboard
 ```
 
-## The accounts you need
+The dashboard prints a private link. Open it, review the first drafts under
+**Outbound → Waiting for you**, and approve them one at a time. When you're
+happy with how it writes:
 
-| For | Service | Free tier | Required? |
-|---|---|---|---|
-| Sending + reading replies | Gmail / Google Workspace | — | **Yes** |
-| Verifying addresses | Reoon | 600/month | **Yes** — without it every address is a "guess" and never sends |
-| Verifying catch-all domains | ZeroBounce | 100/month | Recommended |
-| Learning email patterns | Hunter.io | 25 domain searches/month | Recommended |
-| Finding businesses | OpenStreetMap | unlimited | Free default, thin coverage |
-| Finding businesses properly | DataForSEO Business Listings | $1 credit | Recommended — $0.372 per 1,000 businesses |
-| Search / rank signals | Serper.dev | 2,500 queries | Optional |
-| Mailbox warmup | TrulyInbox | — | Recommended before any volume |
+```bash
+sellbird run
+```
 
-## Important: do not send from your main Gmail
-
-Cold email from `digitalsolutionsprovider1@gmail.com` risks the account you run
-the business from, and a plain `@gmail.com` address lands in spam for cold
-outreach anyway. Buy a second domain close to your main one, set up SPF, DKIM
-and DMARC, warm it for two weeks, and send from there. Your main address stays
-for real clients.
+---
 
 ## Still needed from you
 
-See the questions in the session. The short list:
+Two blanks in `sellbird.local.yaml`:
 
-1. The sending identity: name, mailbox, and the domain it sends from
-2. Your ICP: which countries and cities, and which kinds of business
-3. **The offer** — the one free useful thing each first email gives away. This
-   decides your reply rate more than anything else.
-4. Pricing, booking link, who takes the call
-5. A postal address (US CAN-SPAM requires one in every cold email)
-6. Your timezone (I guessed Asia/Karachi)
+1. **`persona.name`** — your real first and last name. This is the last blocker.
+   Cold email signed "Digitally Connect" reads as spam; it needs a person.
+2. **`compliance.postal_address`** — a street address, PO box or virtual
+   mailbox. You're targeting PK and UAE so US CAN-SPAM doesn't bind you, but
+   Sellbird warns without one and having one lifts reply rates.
+
+Optional, whenever you like: `product.offer.primary` — your paid pricing, used
+only once someone asks what things cost.
+
+## Accounts to open
+
+| For | Service | Free tier | Required? |
+|---|---|---|---|
+| Verifying addresses | [Reoon](https://www.reoon.com/email-verifier/) | 600/month | **Yes.** Without it every address is a "guess" and Sellbird never sends |
+| Catch-all domains | [ZeroBounce](https://www.zerobounce.net) | 100/month | Recommended |
+| Email patterns | [Hunter.io](https://hunter.io) | 25 searches/month | Recommended |
+| Finding businesses | OpenStreetMap | unlimited | Free default. Thin coverage in Pakistan — expect to need the next row |
+| Finding businesses properly | [DataForSEO](https://app.dataforseo.com/register) | $1 credit | Recommended. $0.372 per 1,000 businesses, and it can filter for businesses with no website at all |
+| Search signals | [Serper.dev](https://serper.dev) | 2,500 queries | Optional |
+
+Start with Reoon alone. Add DataForSEO when OpenStreetMap runs thin, which it
+will for Karachi and Lahore.
+
+## If you'd rather I set it up on your machine directly
+
+Turn on Remote Control in the Claude desktop app (Settings → Claude Code →
+Remote Control), share the folder you want Sellbird in, and tell me. I can then
+install, configure and start it there, including the Gmail sign-in and the first
+discovery run.
