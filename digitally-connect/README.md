@@ -55,7 +55,7 @@ cd sellbird-digitally-connect && python3 -m venv .venv && source .venv/bin/activ
 Then copy `digitally-connect/` from the repo over the real filenames:
 
 ```bash
-cp digitally-connect/sellbird.local.yaml . && cp digitally-connect/email_rules.md skills/ && cp digitally-connect/product_knowledge.md skills/ && cp .env.example .env
+cp digitally-connect/sellbird-config.yaml sellbird.local.yaml && cp digitally-connect/email_rules.md skills/ && cp digitally-connect/product_knowledge.md skills/ && cp .env.example .env
 ```
 
 Fill in the blanks marked `NEEDED` in `sellbird.local.yaml`, add your keys to

@@ -1,0 +1,127 @@
+# Digitally Connect — Sellbird configuration
+# This file is gitignored and overrides sellbird.yaml. Private details live here.
+
+persona:
+  name: ""                       # NEEDED: the name that signs every email (a real person)
+  company: "Digitally Connect"
+  role: "Founder"
+  email: ""                      # NEEDED: the sending mailbox (see note in setup summary)
+  linkedin: ""                   # optional
+  tone: "direct, practical, no jargon, confident without hype"
+
+product:
+  name: "Digitally Connect"
+  description: >-
+    An advertising and digital marketing agency for small and medium businesses worldwide.
+    AI-made business logos, AI business advertisements and YouTube thumbnails, plus social
+    media marketing (Instagram, Facebook, TikTok, LinkedIn), paid ads (Meta, Google, TikTok),
+    content (Reels, shoots, UGC), AI-powered websites, landing pages and SEO, and full
+    branding (logo, identity, design).
+  pricing: ""                    # NEEDED: e.g. "Logos from $X, social media from $X/mo"
+  key_benefits:
+    - "AI-made ads, logos and thumbnails produced in days, not weeks"
+    - "One agency for ads, social, content, website and branding — no juggling freelancers"
+    - "Paid ads run across Meta, Google and TikTok from one plan"
+    - "AI-powered websites and landing pages built to rank and convert"
+  objection_responses:
+    "too expensive": "Fair. Which part matters most to you right now? We can start with just that one piece and you can judge the work before spending more."
+    "already have an agency": "Makes sense. Out of interest, what's the one thing you wish they did faster or better?"
+    "not interested": "No problem. Mind if I ask what you're doing for ads and social at the moment?"
+    "we do it in-house": "That's usually the cheapest way when it's working. Is anyone on the team actually getting time for it each week?"
+    "send me some info": "Happy to. Quicker than a deck: I'll send the free thing I mentioned, built for your business. If it's useful we talk, if not you keep it."
+  offer:
+    primary: ""                  # NEEDED: your main paid offer
+    entry: ""                    # NEEDED: see "the offer" in the setup summary — this decides reply rate
+    goal: "get_reply"
+    booking_method: "calendar_link"
+    booking_url: ""              # NEEDED if you want calls booked automatically
+    meeting_duration: "15 minutes"
+    meeting_owner: ""            # NEEDED: who takes the call
+
+icp:
+  # NEEDED: confirm or change. "Worldwide" can't be searched — discovery works city by city.
+  industries:
+    - "Restaurant"
+    - "Dental Clinic"
+    - "Gym and Fitness Studio"
+    - "Beauty Salon"
+    - "Real Estate Agency"
+    - "Home Services Contractor"
+  company_size: "1-50 employees"
+  titles:
+    - "Owner"
+    - "Founder"
+    - "Managing Director"
+    - "Marketing Manager"
+  geography:
+    - "United States"
+  hiring_signals:
+    - "Marketing Manager"
+    - "Social Media Manager"
+  # Discovery searches city by city, not "worldwide". Coordinates are pinned here
+  # so no geocoding lookup is needed. Format: "lat,lon,radius_km".
+  # NEEDED: replace these with the cities you actually want to sell into.
+  geo_coordinates:
+    "New York, NY": "40.7128,-74.0060,25"
+    "Houston, TX": "29.7604,-95.3698,30"
+    "Phoenix, AZ": "33.4484,-112.0740,30"
+    "London, UK": "51.5074,-0.1278,25"
+    "Dubai, UAE": "25.2048,55.2708,30"
+  # Extra search phrases per industry; each runs in every city.
+  keyword_variants:
+    "Restaurant": ["cafe", "pizzeria", "takeaway"]
+    "Dental Clinic": ["dentist", "dental practice"]
+    "Gym and Fitness Studio": ["gym", "fitness studio", "personal trainer"]
+    "Beauty Salon": ["hair salon", "nail salon", "spa"]
+    "Real Estate Agency": ["estate agent", "realtor"]
+    "Home Services Contractor": ["plumber", "electrician", "roofer"]
+
+channels:
+  email:
+    enabled: true
+    provider: "gmail"
+    max_daily_sends: 20          # deliberately low to start; raise once warmed
+    require_approval: true       # nothing sends without your click
+    send_to_risky: false
+    max_bounce_rate: 0.05
+    warmup:
+      start_date: ""             # NEEDED once the sending domain's warmup starts
+      min_days: 14
+      start_sends: 5
+      daily_increase: 3
+      dkim_selector: ""
+    send_window:
+      start: "09:00"
+      end: "17:00"
+      weekdays_only: true
+      recipient_timezone: true   # office hours in the prospect's own country
+    signature:
+      logo: ""                   # keep blank until the domain is warm — images hurt cold placement
+      width: 120
+      alt: "Digitally Connect"
+      link: ""
+      direction: "auto"
+  linkedin:
+    enabled: false               # automation breaks LinkedIn's terms; left off
+
+usage:
+  max_daily_claude_percent: 80
+  heartbeat_interval_minutes: 15
+  quiet_hours:
+    start: "22:00"
+    end: "07:00"
+    timezone: "Asia/Karachi"     # NEEDED: confirm your timezone
+
+compliance:
+  postal_address: ""             # NEEDED: required by US CAN-SPAM in every cold email
+  opt_out_line: "Not interested? Just reply and I won't email you again."
+  do_not_contact: []             # add competitors and current clients here
+  precleared:
+    enabled: false               # turn on once sender_country is set
+    sender_country: ""           # NEEDED if enabling: GB US CA DE FR AU IE NL ES IT LV AE EG QA
+    address_source: "unknown"
+    prospect_country: ""
+
+writer:
+  email_rules: "skills/email_rules.md"
+  sequence_length: 3
